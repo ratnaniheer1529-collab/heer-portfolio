@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get in touch – sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>dc-import{display:block;width:100%;height:100%}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0d0f}
+a{color:#e8e8e6;text-decoration:none}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#9aa3a8}
+.dot{width:10px;height:10px;border-radius:50%;background:#6fd07c;display:inline-block;margin-right:10px;box-shadow:0 0 10px #6fd07c}
+.opt{display:flex;align-items:center;gap:16px;background:#12171a;border:1px solid #2a3238;border-radius:16px;padding:18px 20px;transition:border-color .3s,transform .3s;cursor:pointer;color:#f1f1ef;font:inherit;text-align:left;width:100%;box-sizing:border-box}
+.opt:hover{border-color:#e0b24a;transform:translateY(-3px)}
+.ic{width:44px;height:44px;border-radius:12px;background:#1c2327;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.go{margin-left:auto;font:500 12px 'JetBrains Mono',monospace;color:#e0b24a;white-space:nowrap}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9aa3a8}
+.field input,.field textarea,.field select{background:#0e1316;border:1px solid #2a3238;border-radius:12px;padding:14px 16px;color:#f1f1ef;font:15px Inter,sans-serif;outline:none;width:100%;min-width:0;box-sizing:border-box;transition:border-color .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#e0b24a}
+.chip{border:1px solid #2a3238;border-radius:30px;padding:9px 14px;font-size:13px;color:#c4cacd;background:none;cursor:pointer;font-family:inherit}
+.chip.on{border-color:#e0b24a;color:#e0b24a;background:rgba(224,178,74,.08)}
+.send{background:#f1f1ef;color:#0a0d0f;border:0;border-radius:40px;padding:16px 28px;font:600 15px Inter,sans-serif;cursor:pointer}
+.toast{font-size:13px;color:#6fd07c;opacity:0;transition:opacity .3s}.toast.show{opacity:1}
+@media (max-width:600px){div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}}
+@media (max-width:900px){.wrap{flex-direction:column;padding:56px 24px!important;gap:40px!important}.big{font-size:clamp(40px,11vw,72px)!important}}
+</style>
+
+<script src="dc.js" defer></script>
+</head>
+<body>
+<template data-dc>
+
+<div style="width:100%;min-height:900px;box-sizing:border-box;background:radial-gradient(ellipse at 20% 100%,#1d2428 0%,#0a0d0f 65%);color:#f1f1ef;font-family:Inter,sans-serif">
+<div class="wrap" style="max-width:1280px;margin:0 auto;padding:80px 48px;display:flex;gap:72px;align-items:flex-start;box-sizing:border-box">
+
+<div style="flex:1 1 0;min-width:0">
+<div class="mono" style="margin-bottom:22px"><span class="dot"></span>Open to forward deployed / product design roles</div>
+<h2 class="big" style="margin:0;font-size:72px;line-height:1.02;font-weight:700;letter-spacing:-.035em">Let’s talk.</h2>
+<p style="margin:20px 0 36px;max-width:440px;color:#b4bbbf;font-size:15px;line-height:1.6">Pick whatever is easiest. I reply within a day, usually sooner.</p>
+
+<div style="display:grid;gap:12px;max-width:480px">
+<button type="button" class="opt" onClick="{{copy}}">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e0b24a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span>
+<span><span style="display:block;font-weight:600">Email</span><span style="display:block;color:#9aa3a8;font-size:14px">ratnaniheer1529@gmail.com</span></span>
+<span class="go">{{copyLabel}}</span>
+</button>
+<a class="opt" href="https://www.linkedin.com/in/heer-ratnani-125291378/" target="_blank" rel="noopener">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e0b24a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></span>
+<span><span style="display:block;font-weight:600">LinkedIn</span><span style="display:block;color:#9aa3a8;font-size:14px">linkedin.com/in/heer-ratnani</span></span>
+<span class="go">Open ↗</span>
+</a>
+<a class="opt" href="#">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e0b24a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"></path></svg></span>
+<span><span style="display:block;font-weight:600">Resume</span><span style="display:block;color:#9aa3a8;font-size:14px">One page, PDF</span></span>
+<span class="go">Download ↓</span>
+</a>
+<a class="opt" href="#">
+<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e0b24a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg></span>
+<span><span style="display:block;font-weight:600">Book a 15-min call</span><span style="display:block;color:#9aa3a8;font-size:14px">Pick a slot that suits you</span></span>
+<span class="go">Book ↗</span>
+</a>
+</div>
+<div class="mono" style="margin-top:28px">India · replies within 24 hours</div>
+</div>
+
+<div style="flex:1 1 0;min-width:0;width:100%;background:#12171a;border:1px solid #1f272c;border-radius:24px;padding:36px;box-sizing:border-box">
+<div class="mono" style="color:#e0b24a;margin-bottom:6px">Or leave a note</div>
+<h3 style="margin:0 0 26px;font-size:26px;font-weight:600">What’s on your mind?</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px">
+<sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3"><button type="button" class="{{ r.cls }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+<div class="field"><label>Your name</label><input type="text" placeholder="Priya Sharma" onInput="{{ setName }}"></div>
+<div class="field"><label>Company or team</label><input type="text" placeholder="Where do you work?" onInput="{{ setCo }}"></div>
+</div>
+<div class="field" style="margin-bottom:24px"><label>Message</label><textarea rows="4" placeholder="Tell me a little about the role or the problem." onInput="{{ setMsg }}"></textarea></div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<a class="send" href="{{ mailHref }}" target="_blank" rel="noopener" style="display:inline-block">Send message &nbsp;→</a>
+<span style="font-size:12px;color:#8a9196;max-width:260px;line-height:1.4">Opens your email app with the note ready to send to me.</span>
+</div>
+</div>
+
+</div></div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+componentWillUnmount() { clearTimeout(this._c); clearTimeout(this._s); }
+renderVals() {
+  const st = this.state || {};
+  const pick = st.reason == null ? 0 : st.reason;
+  const labels = ['A design role', 'A project to discuss', 'Just saying hi'];
+  return {
+    reasons: labels.map((l, i) => ({ label: l, cls: 'chip' + (i === pick ? ' on' : ''), pick: () => this.setState({ reason: i }) })),
+    copyLabel: st.copied ? 'Copied ✓' : 'Copy',
+    setName: (e) => this.setState({ fName: e.target.value }),
+    setCo: (e) => this.setState({ fCo: e.target.value }),
+    setMsg: (e) => this.setState({ fMsg: e.target.value }),
+    mailHref: 'mailto:ratnaniheer1529@gmail.com?subject=' + encodeURIComponent(labels[pick] + (st.fName ? ' – from ' + st.fName : '') + ' (via portfolio)') + '&body=' + encodeURIComponent(((st.fMsg || '') + '\n\n' + (st.fName || '') + (st.fCo ? '\n' + st.fCo : '')).trim()),
+    copy: () => {
+      try { navigator.clipboard && navigator.clipboard.writeText('ratnaniheer1529@gmail.com'); } catch (e) {}
+      this.setState({ copied: true }); clearTimeout(this._c);
+      this._c = setTimeout(() => this.setState({ copied: false }), 1800);
+    },
+    send: () => { this.setState({ sent: true }); clearTimeout(this._s); this._s = setTimeout(() => this.setState({ sent: false }), 3000); }
+  };
+}
+}
+</script>
+</body>
+</html>

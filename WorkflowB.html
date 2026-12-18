@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Workflow B – Agent loop</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>dc-import{display:block;width:100%;height:100%}</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"><style>body{margin:0;background:#0a0d0f}a{color:#e8e8e6;text-decoration:none}a:hover{color:#e0b24a}.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#9aa3a8}@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes hl{0%,22%{opacity:1;border-color:#e0b24a;transform:translateY(-6px)}28%,100%{opacity:.45;border-color:#2a3238;transform:none}}@keyframes run{0%{left:0}100%{left:100%}}@keyframes spin{to{transform:rotate(360deg)}}.fx{animation:up .9s cubic-bezier(.2,.8,.2,1) both}.card{background:#12171a;border:2px solid #2a3238;border-radius:16px;padding:24px;animation:hl 12s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.fx,.card,.pulse,.ring{animation:none!important}}
+@media (max-width:900px){
+nav{flex-wrap:wrap;gap:12px 18px!important;margin-bottom:40px!important}
+.rpad{padding:20px 20px 56px!important}
+h1{font-size:clamp(40px,11vw,72px)!important;line-height:1.05}
+.rg{grid-template-columns:1fr!important}
+.rflex{flex-direction:column;gap:48px!important;align-items:stretch!important}
+.rring{width:240px!important;height:240px!important;flex:none!important;align-self:center}
+.rring>.rin{inset:44px!important}
+.line:nth-child(n+2){display:none}
+.bar{flex-direction:column;align-items:flex-start!important;gap:14px}.bar>div:last-child{text-align:left!important}
+}
+</style>
+<script src="dc.js" defer></script></head><body><template data-dc>
+<div style="width:100%;min-height:900px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0%,#1a2226 0%,#0a0d0f 70%);color:#f1f1ef;font-family:Inter,sans-serif"><div class="rpad" style="max-width:1280px;margin:0 auto;padding:28px 48px 80px;box-sizing:border-box">
+<nav style="display:flex;gap:28px;font-size:13px;font-weight:500;margin-bottom:70px"><a href="#">Home</a><a href="#">Project 01</a><a href="#">Project 02</a><a href="#">Project 03</a><a href="#">Project 04</a><a href="#">My workflow</a><a href="#">My story</a><a href="#">Contact</a></nav>
+<div class="fx"><div class="mono" style="margin-bottom:14px">Option 2 · The agent loop</div>
+<h1 style="margin:0;font-size:72px;font-weight:700;letter-spacing:-.03em">My workflow</h1>
+<p style="margin:16px 0 0;max-width:560px;color:#b4bbbf;font-size:16px;line-height:1.6">Observe, plan, act, review, then go round again. I work in short loops inside the team. [YOUR OWN WORDS]</p></div>
+<div class="rflex" style="display:flex;gap:80px;align-items:center;margin-top:56px">
+<div class="rring" style="position:relative;width:340px;height:340px;flex:0 0 340px"><div class="ring" style="position:absolute;inset:0;border:2px dashed #3a4348;border-radius:50%;animation:spin 24s linear infinite"></div>
+<div class="rin" style="position:absolute;inset:60px;border-radius:50%;background:#12171a;border:1px solid #1f272c;display:flex;align-items:center;justify-content:center;text-align:center"><span class="mono">Forward<br>deployed<br>loop</span></div><div style="position:absolute;left:50%;top:-14px;margin-left:-14px;width:28px;height:28px;border-radius:50%;background:#e0b24a"></div><div style="position:absolute;right:-14px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:#6fd07c"></div><div style="position:absolute;left:50%;bottom:-14px;margin-left:-14px;width:28px;height:28px;border-radius:50%;background:#6a8fe0"></div><div style="position:absolute;left:-14px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:#c4552b"></div></div>
+<div style="flex:1;display:grid;gap:16px"><div class="card"><div class="mono" style="color:#e0b24a">01 · Observe</div><p style="margin:8px 0 0;color:#d4d8da;font-size:15px">Sit with the team and users, and see how the work really happens. [DETAIL]</p></div><div class="card" style="animation-delay:3s"><div class="mono" style="color:#6fd07c">02 · Plan</div><p style="margin:8px 0 0;color:#d4d8da;font-size:15px">Pick the real problem and agree what to try first. [DETAIL]</p></div><div class="card" style="animation-delay:6s"><div class="mono" style="color:#6a8fe0">03 · Act</div><p style="margin:8px 0 0;color:#d4d8da;font-size:15px">Design, prototype and ship alongside the engineers. [DETAIL]</p></div><div class="card" style="animation-delay:9s"><div class="mono" style="color:#c4552b">04 · Review</div><p style="margin:8px 0 0;color:#d4d8da;font-size:15px">Check what happened, learn from it and start the next loop. [DETAIL]</p></div></div></div>
+</div></div></template><script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script></body></html>
