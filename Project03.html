@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JobPilot case study</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>dc-import{display:block;width:100%;height:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F2EE}
+a{color:#2E6B3F}a:hover{color:#1F4D2C}
+img,video{display:block}
+@media (max-width:760px){
+.hback{display:none!important}
+.hshots{margin-bottom:-60px!important}
+}
+</style>
+
+<script src="dc.js" defer></script>
+</head>
+<body>
+<template data-dc>
+<a href="index.html" style="position:absolute;top:18px;left:24px;z-index:50;padding:10px 18px;border-radius:40px;background:rgba(20,20,20,.82);color:#fff;font:600 13px Inter,sans-serif;text-decoration:none">← Back to the doors</a>
+<div style="font-family: 'Inter', system-ui, sans-serif; color: #1F1D1A; background: #F4F2EE; width: 100%; line-height: 1.6; font-size: 15px">
+
+<!-- Hero -->
+<section style="background: #121315; color: #FFFFFF; overflow: hidden">
+<header style="max-width: 1280px; margin: 0 auto; padding: 24px 40px 24px 200px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px">
+<span style="font-family: 'Manrope', sans-serif; font-weight: 700">JobPilot</span>
+<span style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center"><span style="color: #A3A3AB">Personal project · 2026</span><a href="#video" style="color: #FFFFFF; text-decoration: underline">Watch it run ↓</a></span>
+</header>
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 64px">
+<span style="align-self: flex-start; background: #B9E4B0; color: #121315; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600">Working web app · runs on localhost</span>
+<h1 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.06; font-weight: 700; letter-spacing: -0.035em">A job-search co‑pilot that finds, applies and follows up for me</h1>
+<p style="margin: 0; font-size: 17px; color: #A3A3AB; max-width: 460px">As a fresher, why does looking for a job feel like a second full-time job?</p>
+<a href="#video" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: #B9E4B0; color: #121315; text-decoration: none; font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 700">Watch it run ↓</a>
+</div>
+<div class="hshots" style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; margin-bottom: -60px">
+<div class="hback" style="width: 78%; align-self: flex-end; background: #2A2B2F; border-radius: 12px; padding: 26px 6px 6px; position: relative; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5); transform: rotate(2deg)">
+<span style="position: absolute; top: 10px; left: 12px; display: flex; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E7695C"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #EBBE4D"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #62C554"></span></span>
+<img src="assets/edc872b454e21792a5b2996d393d25d7.jpg" alt="Apply agent with the application kit and a cover letter" style="width: 100%; height: auto; border-radius: 6px">
+</div>
+<div style="width: 86%; margin-top: -30%; background: #2A2B2F; border-radius: 12px; padding: 26px 6px 6px; position: relative; z-index: 2; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55)">
+<span style="position: absolute; top: 10px; left: 12px; display: flex; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E7695C"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #EBBE4D"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #62C554"></span></span>
+<span style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #A3A3AB">localhost:5050</span>
+<img src="assets/10719f790c93d22014e4aa5602c6e86f.jpg" alt="JobPilot dashboard" style="width: 100%; height: auto; border-radius: 6px">
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1120px; margin: 0 auto; padding: 48px 32px 96px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid #DDD8CF; padding-top: 24px">
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">What I did</div><div style="margin-top: 6px">Problem, agent map, flows, UI, built the app</div></div>
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Type</div><div style="margin-top: 6px">Personal project, working web app</div></div>
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Tools</div><div style="margin-top: 6px">FigJam, Claude, Python, Flask</div></div>
+<div><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Output</div><div style="margin-top: 6px">4 agents, 5 screens, running on localhost</div></div>
+</div>
+</section>
+
+<!-- Observation -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">The observation</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">A job search lives in too many places</h2>
+<p style="margin: 0; color: #5C574F">Job boards in six tabs, links copied into a sheet, a new login for every careers site, and replies buried in Gmail. The searching and tracking took more time than the applying.</p>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F7A4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<div><div style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Job boards</div><div style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px">Six tabs, every morning</div></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F7A4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16"></path></svg>
+<div><div style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Spreadsheet</div><div style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px">Links nobody updates</div></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F7A4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+<div><div style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Careers sites</div><div style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px">A new password each time</div></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3F7A4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+<div><div style="font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Gmail</div><div style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px">Replies lost under offers</div></div>
+</div>
+</div>
+<div style="background: #3F7A4E; color: #FFFFFF; border-radius: 4px; padding: 14px 18px; font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14px; line-height: 1.5">So the platform goes and gathers everything, and I only make the decisions.</div>
+</div>
+</section>
+
+<!-- Key decisions -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #5C574F">Approach</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: clamp(34px, 4.4vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; text-align: center">key product decisions</h2>
+<p style="margin: 0; color: #5C574F; text-align: center; max-width: 560px">The few choices that shaped everything else, and what each one cost.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; width: 100%; padding-top: 44px; align-items: start">
+<div style="position: relative; background: #FFFFFF; border-radius: 14px; padding: 34px 12px 12px; box-shadow: 0 6px 22px rgba(40, 30, 20, 0.10); transform: rotate(-1deg)">
+<div style="position: absolute; top: -12px; left: 50%; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #2E6B3F; box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.25)"></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6960; padding: 0 8px 10px">01</div>
+<div style="background: #EAF4E8; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">It prepares the application, I press submit</div>
+<div style="font-size: 13.5px; color: #5C574F">Auto-submitting would be faster, but every form is different and the answers go out in my name.</div>
+</div>
+</div>
+<div style="position: relative; background: #FFFFFF; border-radius: 14px; padding: 34px 12px 12px; box-shadow: 0 6px 22px rgba(40, 30, 20, 0.10); transform: rotate(0.8deg); margin-top: 18px">
+<div style="position: absolute; top: -12px; left: 50%; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #2E6B3F; box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.25)"></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6960; padding: 0 8px 10px">02</div>
+<div style="background: #EAF2FD; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">Only jobs I can actually apply for</div>
+<div style="font-size: 13.5px; color: #5C574F">An "Open to India" filter hides region-locked roles. Fewer jobs on screen, but no wasted evenings.</div>
+</div>
+</div>
+<div style="position: relative; background: #FFFFFF; border-radius: 14px; padding: 34px 12px 12px; box-shadow: 0 6px 22px rgba(40, 30, 20, 0.10); transform: rotate(-0.6deg)">
+<div style="position: absolute; top: -12px; left: 50%; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #2E6B3F; box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.25)"></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6960; padding: 0 8px 10px">03</div>
+<div style="background: #F2EEFD; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">The agent writes only from my knowledge base</div>
+<div style="font-size: 13.5px; color: #5C574F">Filling it in takes time up front, but the agent never invents experience I don't have.</div>
+</div>
+</div>
+<div style="position: relative; background: #FFFFFF; border-radius: 14px; padding: 34px 12px 12px; box-shadow: 0 6px 22px rgba(40, 30, 20, 0.10); transform: rotate(1.1deg); margin-top: 12px">
+<div style="position: absolute; top: -12px; left: 50%; margin-left: -12px; width: 24px; height: 24px; border-radius: 50%; background: #2E6B3F; box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.25)"></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6960; padding: 0 8px 10px">04</div>
+<div style="background: #FDEFE8; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3">It runs on my laptop, not a server</div>
+<div style="font-size: 13.5px; color: #5C574F">No link to share, but my inbox and job-site passwords never leave my computer.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Starting point: sketch -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">The starting point</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Mapping four agents before any code</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">I sketched the whole platform in FigJam first: what each agent does, what it hands to the next, and the table it fills.</p>
+</div>
+<a href="assets/905d2bbf0809d49852287fb1953f85b4.jpg" target="_blank" rel="noopener" aria-label="Open the full FigJam sketch" title="Open full image" style="display: block; cursor: zoom-in; background: #FFFFFF; border-radius: 6px; padding: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)"><img src="assets/905d2bbf0809d49852287fb1953f85b4.jpg" alt="FigJam sketch of the scraping agent, apply agent, knowledge base and tracking agent" style="width: 100%; height: auto"></a>
+<div style="font-size: 13px; color: #6E6960">My first FigJam board: scraping agent, apply agent, knowledge base and tracking agent. Click to open full size.</div>
+</section>
+
+<!-- Information architecture -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Information architecture</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Everything sits under five tabs</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">The sidebar never changes. Two agents also run in the background on a schedule, so the Dashboard is already up to date when I open it.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 8px; padding: 40px 0; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); overflow-x: auto"><div style="width: 1056px; margin: 0 auto">
+<div style="position: relative; width: 1056px; height: 540px">
+<svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 48px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="864" height="8" viewBox="0 0 864 8" preserveAspectRatio="none" style="position: absolute; left: 96px; top: 80px; width: 864px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 864 4"></path></svg>
+<svg role="img" aria-label="From JobPilot to Dashboard" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 92px; top: 84px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="8" height="282" viewBox="0 0 8 282" preserveAspectRatio="none" style="position: absolute; left: 8px; top: 164px; width: 8px; height: 282px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 282"></path></svg>
+<svg role="img" aria-label="From Dashboard to Weekly progress" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 12px; top: 210px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Dashboard to Your job search" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 12px; top: 268px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Dashboard to Quick actions" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 12px; top: 326px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Dashboard to Recommended for you" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 12px; top: 384px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Dashboard to Recent activity" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 12px; top: 442px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From JobPilot to Jobs feed" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 308px; top: 84px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="8" height="282" viewBox="0 0 8 282" preserveAspectRatio="none" style="position: absolute; left: 224px; top: 164px; width: 8px; height: 282px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 282"></path></svg>
+<svg role="img" aria-label="From Jobs feed to Scan job boards" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 228px; top: 210px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Jobs feed to Search and filters" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 228px; top: 268px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Jobs feed to Open to India" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 228px; top: 326px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Jobs feed to Shortlist or skip" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 228px; top: 384px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Jobs feed to Job details" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 228px; top: 442px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From JobPilot to Apply agent" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 84px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="8" height="340" viewBox="0 0 8 340" preserveAspectRatio="none" style="position: absolute; left: 440px; top: 164px; width: 8px; height: 340px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 340"></path></svg>
+<svg role="img" aria-label="From Apply agent to Shortlisted jobs" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 444px; top: 210px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Apply agent to Should I apply?" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 444px; top: 268px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Apply agent to Cover letter" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 444px; top: 326px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Apply agent to Application answers" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 444px; top: 384px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Apply agent to Resume points" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 444px; top: 442px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Apply agent to Mark as applied" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 444px; top: 500px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From JobPilot to Knowledge base" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 740px; top: 84px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="8" height="282" viewBox="0 0 8 282" preserveAspectRatio="none" style="position: absolute; left: 656px; top: 164px; width: 8px; height: 282px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 282"></path></svg>
+<svg role="img" aria-label="From Knowledge base to Profile" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 660px; top: 210px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Knowledge base to Resume" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 660px; top: 268px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Knowledge base to Projects" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 660px; top: 326px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Knowledge base to Education and certificates" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 660px; top: 384px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Knowledge base to Job site logins" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 660px; top: 442px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From JobPilot to Tracker" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 956px; top: 84px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="8" height="224" viewBox="0 0 8 224" preserveAspectRatio="none" style="position: absolute; left: 872px; top: 164px; width: 8px; height: 224px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 224"></path></svg>
+<svg role="img" aria-label="From Tracker to Status pipeline" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 876px; top: 210px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Tracker to Check Gmail" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 876px; top: 268px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Tracker to Notes" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 876px; top: 326px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<svg role="img" aria-label="From Tracker to Timeline" width="12" height="8" viewBox="0 0 12 8" preserveAspectRatio="none" style="position: absolute; left: 876px; top: 384px; width: 12px; height: 8px; overflow: visible; fill: none; stroke: #C9C2B6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 12 4"></path></svg>
+<div style="position: absolute; left: 408px; top: 0px; width: 240px; height: 48px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1F1D1A; color: #FFFFFF; border-radius: 10px; font-weight: 700; font-size: 15px">JobPilot</div>
+<div style="position: absolute; left: 0px; top: 120px; width: 192px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #3F7A4E; color: #FFFFFF; border-radius: 8px; font-weight: 600">Dashboard</div>
+<div style="position: absolute; left: 24px; top: 192px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Weekly progress</div>
+<div style="position: absolute; left: 24px; top: 250px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Your job search</div>
+<div style="position: absolute; left: 24px; top: 308px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Quick actions</div>
+<div style="position: absolute; left: 24px; top: 366px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Recommended for you</div>
+<div style="position: absolute; left: 24px; top: 424px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Recent activity</div>
+<div style="position: absolute; left: 216px; top: 120px; width: 192px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #3F7A4E; color: #FFFFFF; border-radius: 8px; font-weight: 600">Jobs feed</div>
+<div style="position: absolute; left: 240px; top: 192px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Scan job boards</div>
+<div style="position: absolute; left: 240px; top: 250px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Search and filters</div>
+<div style="position: absolute; left: 240px; top: 308px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Open to India</div>
+<div style="position: absolute; left: 240px; top: 366px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Shortlist or skip</div>
+<div style="position: absolute; left: 240px; top: 424px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Job details</div>
+<div style="position: absolute; left: 432px; top: 120px; width: 192px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #3F7A4E; color: #FFFFFF; border-radius: 8px; font-weight: 600">Apply agent</div>
+<div style="position: absolute; left: 456px; top: 192px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Shortlisted jobs</div>
+<div style="position: absolute; left: 456px; top: 250px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Should I apply?</div>
+<div style="position: absolute; left: 456px; top: 308px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Cover letter</div>
+<div style="position: absolute; left: 456px; top: 366px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Application answers</div>
+<div style="position: absolute; left: 456px; top: 424px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Resume points</div>
+<div style="position: absolute; left: 456px; top: 482px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Mark as applied</div>
+<div style="position: absolute; left: 648px; top: 120px; width: 192px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #3F7A4E; color: #FFFFFF; border-radius: 8px; font-weight: 600">Knowledge base</div>
+<div style="position: absolute; left: 672px; top: 192px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Profile</div>
+<div style="position: absolute; left: 672px; top: 250px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Resume</div>
+<div style="position: absolute; left: 672px; top: 308px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Projects</div>
+<div style="position: absolute; left: 672px; top: 366px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Education and certificates</div>
+<div style="position: absolute; left: 672px; top: 424px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Job site logins</div>
+<div style="position: absolute; left: 864px; top: 120px; width: 192px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #3F7A4E; color: #FFFFFF; border-radius: 8px; font-weight: 600">Tracker</div>
+<div style="position: absolute; left: 888px; top: 192px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Status pipeline</div>
+<div style="position: absolute; left: 888px; top: 250px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Check Gmail</div>
+<div style="position: absolute; left: 888px; top: 308px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Notes</div>
+<div style="position: absolute; left: 888px; top: 366px; width: 168px; height: 44px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #CFE2CA; border-radius: 8px">Timeline</div>
+</div>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: #5C574F"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960; margin-right: 6px">In the background</span><span style="background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 999px; padding: 6px 12px; font-size: 13px">Scraping agent · every 2 days</span><span style="background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 999px; padding: 6px 12px; font-size: 13px">Tracking agent · every 6 hours</span><span style="background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 999px; padding: 6px 12px; font-size: 13px">No reply in 21 days · went cold</span></div>
+</section>
+
+<!-- User flow -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">User flow</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">From a new posting to a reply</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">The agents do the searching, drafting and checking. I only step in at the two decisions that matter: is it worth applying, and pressing submit.</p>
+</div>
+<div style="overflow-x: auto"><div style="width: 1056px; margin: 0 auto">
+<div style="position: relative; width: 1056px; height: 1200px">
+<svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 364px; top: 56px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 684px; top: 56px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="320" height="8" viewBox="0 0 320 8" preserveAspectRatio="none" style="position: absolute; left: 368px; top: 88px; width: 320px; height: 8px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 320 4"></path></svg>
+<svg role="img" aria-label="From either start to Scraping agent scans 6 boards" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 92px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From Scraping agent scans 6 boards to Right role, open to India?" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 180px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From Right role, open to India? to Left out of the feed, if no" width="85" height="8" viewBox="0 0 85 8" preserveAspectRatio="none" style="position: absolute; left: 638px; top: 268px; width: 85px; height: 8px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 0 4 L 81 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg role="img" aria-label="From Right role, open to India? to New in the Jobs feed, if yes" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 328px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg role="img" aria-label="From New in the Jobs feed to Fit check: worth applying?" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 416px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg role="img" aria-label="From Fit check: worth applying? to Skip it, if no" width="85" height="8" viewBox="0 0 85 8" preserveAspectRatio="none" style="position: absolute; left: 638px; top: 504px; width: 85px; height: 8px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 0 4 L 81 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<svg role="img" aria-label="From Fit check: worth applying? to Agent drafts the cover letter and answers, if yes" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 564px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg role="img" aria-label="From Agent drafts the cover letter and answers to I apply on the company site" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 652px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<svg role="img" aria-label="From I apply on the company site to Mark as applied" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 740px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+<svg role="img" aria-label="From Mark as applied to Tracking agent reads Gmail" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 828px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-10)"></path></svg>
+<svg role="img" aria-label="From Tracking agent reads Gmail to What came back?" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 916px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-11" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-11)"></path></svg>
+<svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 1064px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
+<svg aria-hidden="true" width="872" height="8" viewBox="0 0 872 8" preserveAspectRatio="none" style="position: absolute; left: 92px; top: 1096px; width: 872px; height: 8px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 872 4"></path></svg>
+<svg role="img" aria-label="From What came back? to Task received" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 88px; top: 1100px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-12" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-12)"></path></svg>
+<svg role="img" aria-label="From What came back? to Interview scheduled" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 306px; top: 1100px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-13" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-13)"></path></svg>
+<svg role="img" aria-label="From What came back? to Offer received" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 1100px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-14" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-14)"></path></svg>
+<svg role="img" aria-label="From What came back? to Rejected" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 742px; top: 1100px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-15" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-15)"></path></svg>
+<svg role="img" aria-label="From What came back? to No reply in 21 days: went cold" width="8" height="35" viewBox="0 0 8 35" preserveAspectRatio="none" style="position: absolute; left: 960px; top: 1100px; width: 8px; height: 35px; overflow: visible; fill: none; stroke: #9A948A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-16" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9A948A" stroke="none" style="stroke: none; fill: #9A948A; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 31" marker-end="url(#dc-arrow-head-filled-16)"></path></svg>
+<div style="position: absolute; left: 258px; top: 0px; width: 220px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: transparent; border: 1px dashed #B9B2A8; border-radius: 8px; color: #5C574F">Every two days, on schedule</div>
+<div style="position: absolute; left: 578px; top: 0px; width: 220px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: transparent; border: 1px dashed #B9B2A8; border-radius: 8px; color: #5C574F">I click Scan job boards</div>
+<div style="position: absolute; left: 408px; top: 128px; width: 240px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #E6F0E3; border: 1.5px solid #3F7A4E; border-radius: 999px; font-weight: 600">Scraping agent scans 6 boards</div>
+<div style="position: absolute; left: 418px; top: 216px; width: 220px; height: 112px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #EDE6DA; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-weight: 600"><span>Right role,<br>open to India?</span></div>
+<div style="position: absolute; left: 724px; top: 246px; width: 200px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">Left out of the feed</div>
+<div style="position: absolute; left: 428px; top: 364px; width: 200px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">New in the Jobs feed</div>
+<div style="position: absolute; left: 418px; top: 452px; width: 220px; height: 112px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #EDE6DA; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-weight: 600"><span>Fit check:<br>worth applying?</span></div>
+<div style="position: absolute; left: 724px; top: 482px; width: 200px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">Skip it</div>
+<div style="position: absolute; left: 408px; top: 600px; width: 240px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">Agent drafts the cover letter and answers</div>
+<div style="position: absolute; left: 408px; top: 688px; width: 240px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">I apply on the company site</div>
+<div style="position: absolute; left: 408px; top: 776px; width: 240px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">Mark as applied, it moves to Tracker</div>
+<div style="position: absolute; left: 408px; top: 864px; width: 240px; height: 52px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #FFFFFF; border: 1px solid #D9D3C9; border-radius: 8px">Tracking agent reads Gmail</div>
+<div style="position: absolute; left: 418px; top: 952px; width: 220px; height: 112px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #EDE6DA; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-weight: 600">What came back?</div>
+<div style="position: absolute; left: 0px; top: 1136px; width: 184px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #E6F0E3; border: 1.5px solid #3F7A4E; border-radius: 999px; font-weight: 600">Task received</div>
+<div style="position: absolute; left: 218px; top: 1136px; width: 184px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #E6F0E3; border: 1.5px solid #3F7A4E; border-radius: 999px; font-weight: 600">Interview scheduled</div>
+<div style="position: absolute; left: 436px; top: 1136px; width: 184px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #E6F0E3; border: 1.5px solid #3F7A4E; border-radius: 999px; font-weight: 600">Offer received</div>
+<div style="position: absolute; left: 654px; top: 1136px; width: 184px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #E6F0E3; border: 1.5px solid #3F7A4E; border-radius: 999px; font-weight: 600">Rejected</div>
+<div style="position: absolute; left: 872px; top: 1136px; width: 184px; height: 56px; box-sizing: border-box; padding: 6px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 16px; background: #E6F0E3; border: 1.5px solid #3F7A4E; border-radius: 999px; font-weight: 600"><span>No reply in 21 days:<br>went cold</span></div>
+<div style="position: absolute; left: 669px; top: 244px; width: 24px; text-align: center; font-size: 13px; line-height: 16px; color: #6E6960">no</div>
+<div style="position: absolute; left: 540px; top: 338px; width: 28px; text-align: center; font-size: 13px; line-height: 16px; color: #6E6960">yes</div>
+<div style="position: absolute; left: 669px; top: 480px; width: 24px; text-align: center; font-size: 13px; line-height: 16px; color: #6E6960">no</div>
+<div style="position: absolute; left: 540px; top: 574px; width: 28px; text-align: center; font-size: 13px; line-height: 16px; color: #6E6960">yes</div>
+</div>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: #5C574F"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 16px; border-radius: 999px; background: #E6F0E3; border: 1.5px solid #3F7A4E"></span>Start or end</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 16px; border-radius: 4px; background: #FFFFFF; border: 1px solid #D9D3C9"></span>Step</span><span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; background: #EDE6DA; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%)"></span>Decision</span></div>
+</div>
+</section>
+
+<!-- Screens: finding -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 80px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Finding jobs</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">The jobs come to me, already sorted</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">Click a step, or the screen, to move through it.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; background: #FFFFFF; border-radius: 8px; padding: 28px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ findSteps }}" as="st" hint-placeholder-count="5">
+<button type="button" onClick="{{ st.pick }}" style="display: flex; gap: 16px; align-items: flex-start; text-align: left; border: 0; border-radius: 6px; padding: 14px 16px; cursor: pointer; font: inherit; color: #1F1D1A; background: {{ st.bg }}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding-top: 3px; color: {{ st.numColor }}">{{ st.num }}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 15px">{{ st.t }}</span><span style="font-size: 13.5px; color: #5C574F">{{ st.d }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<button type="button" onClick="{{ findNext }}" aria-label="Show next screen" title="Click for the next screen" style="border: 0; padding: 0; background: none; cursor: pointer; width: 100%">
+<img src="{{ findImg }}" alt="{{ findAlt }}" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid #E7E2D9; box-shadow: 0 10px 30px rgba(40, 30, 20, 0.10)">
+</button>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #5C574F">
+<button type="button" onClick="{{ findPrev }}" aria-label="Previous screen" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #DDD8CF; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span style="font-family: 'JetBrains Mono', monospace; min-width: 52px; text-align: center">{{ findPos }}</span>
+<button type="button" onClick="{{ findNext }}" aria-label="Next screen" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1F1D1A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Screens: applying -->
+<section style="max-width: 1120px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">Applying and tracking</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">From "should I apply?" to an interview invite</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">The agent drafts from my knowledge base. I decide, I submit, and Gmail keeps the tracker honest.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; background: #FFFFFF; border-radius: 8px; padding: 28px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ applySteps }}" as="st" hint-placeholder-count="6">
+<button type="button" onClick="{{ st.pick }}" style="display: flex; gap: 16px; align-items: flex-start; text-align: left; border: 0; border-radius: 6px; padding: 14px 16px; cursor: pointer; font: inherit; color: #1F1D1A; background: {{ st.bg }}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding-top: 3px; color: {{ st.numColor }}">{{ st.num }}</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 15px">{{ st.t }}</span><span style="font-size: 13.5px; color: #5C574F">{{ st.d }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<button type="button" onClick="{{ applyNext }}" aria-label="Show next screen" title="Click for the next screen" style="border: 0; padding: 0; background: none; cursor: pointer; width: 100%">
+<img src="{{ applyImg }}" alt="{{ applyAlt }}" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid #E7E2D9; box-shadow: 0 10px 30px rgba(40, 30, 20, 0.10)">
+</button>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #5C574F">
+<button type="button" onClick="{{ applyPrev }}" aria-label="Previous screen" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #DDD8CF; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<span style="font-family: 'JetBrains Mono', monospace; min-width: 52px; text-align: center">{{ applyPos }}</span>
+<button type="button" onClick="{{ applyNext }}" aria-label="Next screen" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1F1D1A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Redesign -->
+<section style="background: #FFFFFF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">The redesign</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">From a dark tool to a calm one</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">The first version worked, but it felt like a spreadsheet. Job hunting as a fresher is stressful, so I rebuilt the look around calm: soft sage colours, a greeting, a weekly goal instead of a pile of totals, and a little encouragement. The Apply agent also changed from a chat into an application kit, so drafts read like documents, not messages.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<img src="assets/0619da1afc3816292df765ffa97a78f6.jpg" alt="Version 1: dark sidebar jobs feed" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid #E7E2D9">
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6E6960">V1</span><span style="font-size: 14px; color: #5C574F">Dark sidebar, dense table, every number at once.</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<img src="assets/0951f3d252fef5f4a85dacf3ea670b9e.jpg" alt="Version 2: calm sage jobs feed" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid #E7E2D9">
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3F7A4E">V2</span><span style="font-size: 14px; color: #5C574F">Light and sage, job cards instead of a table, rounded and roomy.</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="background: #EAF4E8; border-radius: 8px; padding: 18px"><div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px">A weekly goal, not a total</div><div style="font-size: 13.5px; color: #5C574F; margin-top: 4px">"3 of 5 this week" feels doable. "47 applied" feels heavy.</div></div>
+<div style="background: #EAF2FD; border-radius: 8px; padding: 18px"><div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px">One colour per stage</div><div style="font-size: 13.5px; color: #5C574F; margin-top: 4px">Applied, task, interview and offer each keep their colour on every screen.</div></div>
+<div style="background: #FDEFE8; border-radius: 8px; padding: 18px"><div style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px">Words that encourage</div><div style="font-size: 13.5px; color: #5C574F; margin-top: 4px">"You got this" and "Progress, not perfection" on the hardest days.</div></div>
+</div>
+</div>
+</section>
+
+<!-- Video -->
+<section id="video" style="max-width: 1120px; margin: 0 auto; padding: 96px 32px 96px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6960">See it working</div>
+<h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Running on localhost, start to finish</h2>
+</div>
+<p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">The real app, from start.bat to an interview invite. Recorded with sample job listings and a sample inbox.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="border-radius: 12px; overflow: hidden; background: #DDE5D8; aspect-ratio: 16 / 9; box-shadow: 0 10px 30px rgba(40, 30, 20, 0.10)"><video src="assets/ef45f4ca990d621d8ff90ac8aecbec00.mp4" poster="assets/09ca61febfad669e14e1e8e9226cb9b7.jpg" controls="" playsinline="" preload="metadata" aria-label="JobPilot walkthrough" style="width: 100%; height: 100%; object-fit: cover"></video></div>
+<div style="font-size: 13px; color: #5C574F">JobPilot walkthrough · 1:52 · sample data</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="background: #121315; color: #FFFFFF"><div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px 96px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between"><div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #A3A3AB">JobPilot</div><h2 style="margin: 0; font-family: 'Manrope', sans-serif; font-size: 36px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Want to see it run live?</h2><p style="margin: 0; color: #C9C7C2">It lives on my laptop, so the best demo is a call. I'll scan real job boards and draft an application while you watch.</p></div><a href="https://www.linkedin.com/in/heer-ratnani-125291378/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #B9E4B0; color: #121315; text-decoration: none; font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 700">Message me on LinkedIn ↗</a></div></section>
+<div style="height: 64px"></div>
+
+<footer style="max-width: 1120px; margin: 0 auto; padding: 0 32px 64px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #6E6960">
+<span>Thanks for reading.</span>
+<span>JobPilot · personal project · 2026</span>
+</footer>
+
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":14200}}'>
+const FIND = [
+{ img: 'assets/10719f790c93d22014e4aa5602c6e86f.jpg', t: 'Dashboard', d: 'Where the week stands: new jobs, applications, interviews.' },
+{ img: 'assets/292a877ebb585018af62801bb4cd3b08.jpg', t: 'Scan job boards', d: 'Runs every two days, or right now with one click.' },
+{ img: 'assets/ae92a4728ff2cb3359f824c333e6816b.jpg', t: 'New jobs land in the feed', d: 'Tagged by category, level, type and India eligibility.' },
+{ img: 'assets/24e60f5cfc2bc5899e6a616d166fb50b.jpg', t: 'Filter to entry level', d: 'Senior and region-locked roles drop out.' },
+{ img: 'assets/dd68b437607c3e258270fe7cb0351ce5.jpg', t: 'Read and shortlist', d: 'Star it, skip it, or open it in the Apply agent.' }
+];
+const APPLY = [
+{ img: 'assets/227c7b1f57a976cedb1eac4fac367e22.jpg', t: 'Fit check', d: 'A score out of 10, strengths and gaps, saved with the job.' },
+{ img: 'assets/edc872b454e21792a5b2996d393d25d7.jpg', t: 'Cover letter', d: 'One of five kit cards, written only from my real projects.' },
+{ img: 'assets/4b1cc809b176c91a802a9815abc8fe31.jpg', t: 'Mark as applied', d: 'The steps fill in and the job moves to the Tracker.' },
+{ img: 'assets/bf02e26ab7878dc8a0917db92df592b0.jpg', t: 'Job-site logins', d: 'Saved in the knowledge base and shown next to matching jobs.' },
+{ img: 'assets/c253a8075ca3a3e61366e62d94e60fd3.jpg', t: 'Gmail updates the status', d: 'Each card shows its journey; the timeline says what happened.' },
+{ img: 'assets/566f8ca498e6e5ef6a8a852ea467fed3.jpg', t: 'Back on the Dashboard', d: '3 of 5 applications this week.' }
+];
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { find: 0, apply: 0 }; }
+flow(key, list, prefix) {
+const cur = this.state[key];
+const go = (i) => this.setState({ [key]: (i + list.length) % list.length });
+const out = {};
+out[prefix + 'Steps'] = list.map((s, i) => ({
+num: String(i + 1).padStart(2, '0'), t: s.t, d: s.d,
+bg: i === cur ? '#F1F5EE' : 'transparent',
+numColor: i === cur ? '#3F7A4E' : '#8A857D',
+pick: () => go(i)
+}));
+out[prefix + 'Img'] = list[cur].img;
+out[prefix + 'Alt'] = list[cur].t + ' screen';
+out[prefix + 'Pos'] = (cur + 1) + ' / ' + list.length;
+out[prefix + 'Next'] = () => go(cur + 1);
+out[prefix + 'Prev'] = () => go(cur - 1);
+return out;
+}
+renderVals() {
+return Object.assign({}, this.flow('find', FIND, 'find'), this.flow('apply', APPLY, 'apply'));
+}
+}
+</script>
+</body>
+</html>

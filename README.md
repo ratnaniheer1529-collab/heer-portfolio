@@ -11,10 +11,11 @@ Portfolio of **Heer Ratnani**, forward deployed designer. Each project sits behi
 | Warranty Keeper clickable prototype (33 linked screens) | `ProtoWK.html` |
 | Hisaabi case study | `Project02.html` |
 | Hisaabi clickable prototype | `ProtoHisaabi.html` |
+| JobPilot case study (working web app on localhost, with walkthrough video) | `Project03.html` |
 | Workflows and toolkit | `WorkflowA.html`, `WorkflowB.html`, `WorkflowC.html`, `Toolkit.html` |
 | Contact | `Contact.html` |
 
-Images and videos are in `assets/`. `dc.js` is a small script that runs the interactive parts (the light cord, locked doors, contact form and prototypes).
+Images and videos are in `assets/`. `dc.js` is a small script that runs the interactive parts (the light cord, locked doors, contact form, prototypes and case study steppers).
 
 ## View it
 
