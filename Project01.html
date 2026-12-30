@@ -12,7 +12,12 @@ body{margin:0;background:#F4F2EE}
 a{color:#2F6FD6}a:hover{color:#1E4FA3}
 img,video{display:block}
 
+.dghint{display:none;font-size:12px;color:#6E6960;margin:0 0 8px}
 @media (max-width:760px){
+header{padding:64px 22px 18px!important}
+.dghint{display:block!important}
+.dgs{-webkit-overflow-scrolling:touch;scroll-behavior:auto}
+
 .hside{display:none!important}
 .hphones{margin-bottom:-110px!important}
 .hmain{width:230px!important}
@@ -20,6 +25,12 @@ img,video{display:block}
 </style>
 
 <script src="dc.js" defer></script>
+<script>
+window.addEventListener('load',function(){setTimeout(function(){
+  if(window.innerWidth>760)return;
+  document.querySelectorAll('.dgs').forEach(function(el){el.scrollLeft=Math.max(0,(el.scrollWidth-el.clientWidth)/2);});
+},700);});
+</script>
 </head>
 <body>
 <template data-dc>
@@ -169,7 +180,8 @@ img,video{display:block}
 </div>
 <p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">Home, Scan, Claims and Settings are always at the bottom. Ask the agent and My warranties open from Home, where people land when something is worrying them.</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 8px; padding: 40px 0; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); overflow-x: auto"><div style="width: 1056px; margin: 0 auto">
+<div class="dghint">Swipe sideways to see the whole diagram →</div>
+<div class="dgs" style="background: #FFFFFF; border-radius: 8px; padding: 40px 0; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); overflow-x: auto"><div style="width: 1056px; margin: 0 auto">
 <div style="position: relative; width: 1056px; height: 592px">
 <svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 524px; top: 48px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #A39C92; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
 <svg aria-hidden="true" width="880" height="8" viewBox="0 0 880 8" preserveAspectRatio="none" style="position: absolute; left: 88px; top: 80px; width: 880px; height: 8px; overflow: visible; fill: none; stroke: #A39C92; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 880 4"></path></svg>
@@ -269,7 +281,8 @@ img,video{display:block}
 </div>
 <p style="flex: 1 1 400px; min-width: 0; margin: 0; color: #5C574F">Two reasons to open the app, one flow. Every decision has a way forward when the answer is no.</p>
 </div>
-<div style="overflow-x: auto"><div style="width: 1056px; margin: 0 auto">
+<div class="dghint">Swipe sideways to see the whole diagram →</div>
+<div class="dgs" style="overflow-x: auto"><div style="width: 1056px; margin: 0 auto">
 <div style="position: relative; width: 1056px; height: 1124px">
 <svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 364px; top: 56px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #A39C92; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
 <svg aria-hidden="true" width="8" height="36" viewBox="0 0 8 36" preserveAspectRatio="none" style="position: absolute; left: 684px; top: 56px; width: 8px; height: 36px; overflow: visible; fill: none; stroke: #A39C92; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 36"></path></svg>
