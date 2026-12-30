@@ -77,8 +77,8 @@ a{color:#e8e8e6;text-decoration:none}
 </div>
 <div class="field" style="margin-bottom:24px"><label>Message</label><textarea rows="4" placeholder="Tell me a little about the role or the problem." onInput="{{ setMsg }}"></textarea></div>
 <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-<a class="send" href="{{ mailHref }}" target="_blank" rel="noopener" style="display:inline-block">Send message &nbsp;→</a>
-<span style="font-size:12px;color:#8a9196;max-width:260px;line-height:1.4">Opens your email app with the note ready to send to me.</span>
+<a class="send" href="{{ mailHref }}" target="_blank" rel="noopener" onClick="{{ openGmail }}" style="display:inline-block">Send message &nbsp;→</a>
+<span style="font-size:12px;color:#8a9196;max-width:260px;line-height:1.4">Opens Gmail with the note ready to send to me.</span>
 </div>
 </div>
 
@@ -97,7 +97,26 @@ renderVals() {
     setName: (e) => this.setState({ fName: e.target.value }),
     setCo: (e) => this.setState({ fCo: e.target.value }),
     setMsg: (e) => this.setState({ fMsg: e.target.value }),
-    mailHref: 'mailto:ratnaniheer1529@gmail.com?subject=' + encodeURIComponent(labels[pick] + (st.fName ? ' – from ' + st.fName : '') + ' (via portfolio)') + '&body=' + encodeURIComponent(((st.fMsg || '') + '\n\n' + (st.fName || '') + (st.fCo ? '\n' + st.fCo : '')).trim()),
+    ...(() => {
+      const __gm = (to, subject, body) => {
+            const su = encodeURIComponent(subject), bd = encodeURIComponent(body);
+            const web = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + bd;
+            const open = (e) => {
+              const ua = navigator.userAgent || '';
+              if (/Android/i.test(ua)) {
+                if (e) e.preventDefault();
+                location.href = 'intent:' + to + '?subject=' + su + '&body=' + bd + '#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+              } else if (/iPhone|iPad|iPod/i.test(ua)) {
+                if (e) e.preventDefault();
+                location.href = 'googlegmail:///co?to=' + to + '&subject=' + su + '&body=' + bd;
+                setTimeout(() => { if (!document.hidden) location.href = web; }, 1500);
+              }
+            };
+            return { web, open };
+          };
+      const g = __gm('ratnaniheer1529@gmail.com', labels[pick] + (st.fName ? ' – from ' + st.fName : '') + ' (via portfolio)', ((st.fMsg || '') + '\n\n' + (st.fName || '') + (st.fCo ? '\n' + st.fCo : '')).trim());
+      return { mailHref: g.web, openGmail: g.open };
+    })(),
     copy: () => {
       try { navigator.clipboard && navigator.clipboard.writeText('ratnaniheer1529@gmail.com'); } catch (e) {}
       this.setState({ copied: true }); clearTimeout(this._c);
